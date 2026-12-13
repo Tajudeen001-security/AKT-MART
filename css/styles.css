@@ -58,3 +58,32 @@ body.bag-open{overflow:hidden}
 @media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-photo{height:190px}}
 @media(max-width:720px){.catalog-toolbar{align-items:stretch}.catalog-filters{order:2}.catalog-search{order:1;width:100%}.catalog-search input{width:100%}.catalog-bag{order:0;align-self:flex-end;margin-left:auto}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.product-photo{height:165px}.product-info{padding:11px}.product-info h3{font-size:14px}.product-info>p{font-size:8px}.product-buy strong{font-size:11px}.add-to-bag{padding:7px 8px;font-size:7px}.catalog-filter{padding:8px 10px;font-size:8px}}
 @media(max-width:390px){.product-grid{grid-template-columns:1fr 1fr}.product-photo{height:145px}.product-buy{align-items:flex-start;flex-direction:column}.add-to-bag{width:100%}}
+
+
+/* Uploaded drinks collection */
+.adult-products-notice {
+  margin: 18px 0 24px;
+  padding: 16px 18px;
+  border-left: 3px solid #8a6b45;
+  background: #f1ece4;
+  color: #40372e;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+.collection-product .product-buy {
+  align-items: center;
+  gap: 10px;
+}
+.collection-product .collection-stock-note {
+  color: #756b60;
+  font-size: 0.78rem;
+  text-align: right;
+}
+.drinks-collection-grid .product-card[hidden] {
+  display: none !important;
+}
+@media (max-width: 540px) {
+  .adult-products-notice { padding: 13px 14px; }
+  .collection-product .product-buy { align-items: flex-start; flex-direction: column; }
+  .collection-product .collection-stock-note { text-align: left; }
+}
