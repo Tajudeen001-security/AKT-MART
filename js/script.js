@@ -114,6 +114,20 @@
     biscuits: { name: "Assorted biscuits", price: 2500 },
     chocolate: { name: "Chocolate treats", price: 1200 },
     juice: { name: "Fruit juice", price: 1800 },
+    cocacola: { name: "Coca-Cola", price: 1000 },
+    fanta: { name: "Fanta Orange", price: 1000 },
+    sprite: { name: "Sprite", price: 1000 },
+    pepsi: { name: "Pepsi", price: 1000 },
+    maltina: { name: "Maltina", price: 1200 },
+    maltaguinness: { name: "Malta Guinness", price: 1200 },
+    fivealive: { name: "Five Alive", price: 1800 },
+    chivita: { name: "Chivita", price: 2000 },
+    hollandia: { name: "Hollandia Yoghurt", price: 2000 },
+    eva: { name: "Eva Bottled Water", price: 500 },
+    schweppes: { name: "Schweppes", price: 1500 },
+    redwine: { name: "Red wine (18+)", price: 12000 },
+    whitewine: { name: "White wine (18+)", price: 13000 },
+    sparklingwine: { name: "Sparkling wine (18+)", price: 18000 },
     wine: { name: "Wine selection (18+)", price: 12000 },
     bicycle: { name: "Everyday bicycle", price: 185000 },
     christmas: { name: "Christmas decorations", price: 8500 },
@@ -233,9 +247,9 @@
       lastFocusedElement?.focus?.();
     }
   };
-  $("[data-open-rewards]").forEach(button => button.addEventListener("click", () => openDialog(rewardsModal)));
-  $("[data-close-rewards]").forEach(button => button.addEventListener("click", () => closeDialog(rewardsModal)));
-  $("[data-close-success]").forEach(button => button.addEventListener("click", () => closeDialog(successModal)));
+  $("#[data-open-rewards]").forEach(button => button.addEventListener("click", () => openDialog(rewardsModal)));
+  $("#[data-close-rewards]").forEach(button => button.addEventListener("click", () => closeDialog(rewardsModal)));
+  $("#[data-close-success]").forEach(button => button.addEventListener("click", () => closeDialog(successModal)));
   if (arrivedByQr) {
     qrSourceNote.hidden = false;
     window.setTimeout(() => openDialog(rewardsModal), 500);
