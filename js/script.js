@@ -105,6 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const rewardForm = document.getElementById('rewardForm');
   const staffRatingInput = document.getElementById('staffRating');
 
+  const MALL_WHATSAPP = '2348000000000';
+
   function openModal() {
     modal.classList.add('open');
     stepForm.classList.remove('hidden');
@@ -141,18 +143,75 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  function generateDiscounts(amountSpent, rating) {
+    const spent = parseFloat(amountSpent) || 0;
+    const rate = parseInt(rating) || 3;
+
+    let nextOff = 5 + Math.floor(Math.random() * 16);
+    if (spent >= 50000) nextOff += 15;
+    else if (spent >= 20000) nextOff += 8;
+    if (rate >= 4) nextOff += 5;
+    nextOff = Math.min(nextOff, 50);
+
+    let todayOff = 3 + Math.floor(Math.random() * 10);
+    if (rate >= 5) todayOff += 3;
+    todayOff = Math.min(todayOff, 20);
+
+    const pctOptions = [0.001, 0.002, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.04, 0.05];
+    let pct = pctOptions[Math.floor(Math.random() * pctOptions.length)];
+    if (rate >= 5 && spent >= 30000) pct = Math.max(pct, 0.02);
+
+    const code = 'AKT-' + Math.random().toString(36).substring(2, 6).toUpperCase() + Math.floor(100 + Math.random() * 900);
+
+    return { nextOff, todayOff, pct, code };
+  }
+
   rewardForm.addEventListener('submit', e => {
     e.preventDefault();
     const name = document.getElementById('fullName').value.trim();
     const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const amountSpent = document.getElementById('amountSpent').value;
     const rating = staffRatingInput.value;
+    const feedback = document.getElementById('feedback').value.trim();
+    const joinLoyalty = document.getElementById('joinLoyalty').checked;
 
     if (!name || !phone || !rating) {
       alert('Please fill your name, phone number and rate our staff.');
       return;
     }
 
+    const discounts = generateDiscounts(amountSpent, rating);
+
     document.getElementById('userNameDisplay').textContent = name.split(' ')[0];
+    document.getElementById('dNext').textContent = '₦' + discounts.nextOff;
+    document.getElementById('dToday').textContent = '₦' + discounts.todayOff;
+    document.getElementById('dPct').textContent = discounts.pct + '%';
+    document.getElementById('claimCode').textContent = discounts.code;
+
+    const msg = [
+      '🛒 *AKT MART Reward Claim*',
+      '',
+      `*Name:* ${name}`,
+      `*Phone:* ${phone}`,
+      email ? `*Email:* ${email}` : null,
+      amountSpent ? `*Amount spent:* ₦${Number(amountSpent).toLocaleString()}` : null,
+      `*Staff rating:* ${rating}/5`,
+      feedback ? `*Comment:* ${feedback}` : null,
+      `*Loyalty:* ${joinLoyalty ? 'Yes' : 'No'}`,
+      '',
+      `*Claim Code:* ${discounts.code}`,
+      `*Discounts given:*`,
+      `• ₦${discounts.nextOff} off next purchase`,
+      `• ₦${discounts.todayOff} off today`,
+      `• ${discounts.pct}% extra off bill`,
+      '',
+      '_Sent from AKT MART website_'
+    ].filter(Boolean).join('\n');
+
+    const waUrl = `https://wa.me/${MALL_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('waNotifyBtn').href = waUrl;
+
     stepForm.classList.add('hidden');
     stepSuccess.classList.remove('hidden');
   });
