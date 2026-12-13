@@ -165,24 +165,13 @@
       welcomeReward: { amountNaira: 5, status: "pending_verification" },
       nextPurchaseReward: { amountNaira: 10, status: "pending_purchase_verification" }
     };
-    try {
-      const key = "aktMartRewardsMembers";
-      const members = JSON.parse(localStorage.getItem(key) || "[]");
-      if (members.some(existing => existing.email === member.email)) {
-        rewardsStatus.textContent = "This email already has a rewards profile on this browser. Please contact AKT MART staff if you need help.";
-        return;
-      }
-      members.push(member);
-      localStorage.setItem(key, JSON.stringify(members));
-      $("#memberReference").textContent = member.reference;
-      $("#memberSuccessMessage").textContent = "Thanks, " + member.fullName.split(" ")[0] + ". Your details have been saved on this device. AKT MART must verify your purchase before rewards can be redeemed.";
-      rewardsForm.reset();
-      closeDialog(rewardsModal);
-      openDialog(successModal);
-      // Keep QR attribution in the URL for the active session; do not silently mark rewards as approved.
-    } catch (error) {
-      rewardsStatus.textContent = "We couldn't save this registration on this device. Please try again or speak to AKT MART staff.";
-    }
+    // Front-end preview only: do not persist personal data in localStorage or pretend
+    // that a central membership registration has been completed.
+    $("#memberReference").textContent = member.reference;
+    $("#memberSuccessMessage").textContent = "Thanks, " + member.fullName.split(" ")[0] + ". This is a preview only. Your details have not been sent to AKT MART or stored. A secure member service must be connected before real sign-ups and rewards can go live.";
+    rewardsForm.reset();
+    closeDialog(rewardsModal);
+    openDialog(successModal);
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
