@@ -24,16 +24,16 @@
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <a class="nav-link active" href="#home">Home</a>
-        <a class="nav-link" href="#discover">Discover</a>
+        <a class="nav-link" href="#discover">Discover</a><a class="nav-link" href="#catalog">Shop</a>
         <a class="nav-link" href="#experiences">Experiences</a>
         <a class="nav-link" href="#about">Our story</a>
         <a class="nav-link" href="#visit">Visit us</a><a class="nav-link" href="#rewards">AKT Rewards</a>
       </nav>
-      <a class="nav-action" href="#discover">Explore the mall <span aria-hidden="true">↗</span></a>
+      <a class="nav-action" href="#catalog">Shop products <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-      <a href="#home">Home</a><a href="#discover">Discover</a><a href="#experiences">Experiences</a><a href="#about">Our story</a><a href="#visit">Visit us</a><a href="#rewards">AKT Rewards</a>
+      <a href="#home">Home</a><a href="#discover">Discover</a><a href="#catalog">Shop</a><a href="#experiences">Experiences</a><a href="#about">Our story</a><a href="#visit">Visit us</a><a href="#rewards">AKT Rewards</a>
       <a class="mobile-nav-cta" href="#discover">Explore the mall ↗</a>
     </nav>
   </header>
@@ -93,6 +93,67 @@
 <article class="destination-card" data-category="everyday" data-search="christmas seasonal gifts decorations toys games celebrations"><a class="destination-image" href="#visit" aria-label="Seasonal gifts and celebrations"><img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=850&q=85" alt="Christmas decorations and gifts" loading="lazy"><span class="image-index">06</span><span class="image-arrow">↗</span></a><div class="destination-meta"><span>GIFTS & SEASONAL</span><span>06 — 06</span></div><h3>Make every occasion count.</h3><p>Christmas finds, decorations, toys, gifts and celebration essentials.</p></article>
 </div><p class="empty-state" id="emptyState" hidden>No matches just yet. Try another search.</p>
       <div class="section-endnote"><span>THERE’S ALWAYS SOMETHING AROUND THE CORNER.</span></div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> A FEW THINGS TO GET YOU STARTED</p><h2>Shop the<br>catalogue.</h2></div>
+        <p class="section-intro">Browse a sample of the kinds of products you can find at AKT MART. Product availability and final prices are confirmed in-store.</p>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="catalog-filters" role="group" aria-label="Filter products">
+          <button class="catalog-filter is-active" data-catalog-filter="all" aria-pressed="true">All products</button>
+          <button class="catalog-filter" data-catalog-filter="grocery" aria-pressed="false">Groceries</button>
+          <button class="catalog-filter" data-catalog-filter="drinks" aria-pressed="false">Drinks</button>
+          <button class="catalog-filter" data-catalog-filter="home" aria-pressed="false">Home & gifts</button>
+          <button class="catalog-filter" data-catalog-filter="outdoor" aria-pressed="false">Bicycles</button>
+        </div>
+        <label class="catalog-search"><span>⌕</span><input id="productSearch" type="search" placeholder="Find a product..." autocomplete="off"></label>
+        <button class="catalog-bag" id="openBag" type="button">Shopping bag <span id="bagCount">0</span></button>
+      </div>
+      <p class="catalog-demo-note">Sample catalogue · Prices shown are examples, not confirmed AKT MART selling prices.</p>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-product-category="grocery" data-product-name="Assorted biscuits family pack">
+          <div class="product-photo"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=85" alt="Assorted biscuits and cookies" loading="lazy"><span>GROCERIES</span></div>
+          <div class="product-info"><h3>Assorted biscuits</h3><p>Family snack pack</p><div class="product-buy"><strong>₦2,500</strong><button type="button" class="add-to-bag" data-product="biscuits">Add to bag +</button></div></div>
+        </article>
+        <article class="product-card" data-product-category="grocery" data-product-name="Chocolate snack bar">
+          <div class="product-photo"><img src="https://images.unsplash.com/photo-1548907040-4d42e3f7c4c6?auto=format&fit=crop&w=700&q=85" alt="Chocolate snack" loading="lazy"><span>GROCERIES</span></div>
+          <div class="product-info"><h3>Chocolate treats</h3><p>Sweet snack selection</p><div class="product-buy"><strong>₦1,200</strong><button type="button" class="add-to-bag" data-product="chocolate">Add to bag +</button></div></div>
+        </article>
+        <article class="product-card" data-product-category="drinks" data-product-name="Fruit juice assorted drinks">
+          <div class="product-photo"><img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=85" alt="Fresh fruit juice" loading="lazy"><span>DRINKS</span></div>
+          <div class="product-info"><h3>Fruit juice</h3><p>Chilled refreshments</p><div class="product-buy"><strong>₦1,800</strong><button type="button" class="add-to-bag" data-product="juice">Add to bag +</button></div></div>
+        </article>
+        <article class="product-card" data-product-category="drinks" data-product-name="Wine bottle adult purchase">
+          <div class="product-photo"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=85" alt="Wine bottles" loading="lazy"><span>18+ · DRINKS</span></div>
+          <div class="product-info"><h3>Wine selection</h3><p>For adults of legal drinking age</p><div class="product-buy"><strong>₦12,000</strong><button type="button" class="add-to-bag" data-product="wine">Add to bag +</button></div></div>
+        </article>
+        <article class="product-card" data-product-category="outdoor" data-product-name="Everyday commuter bicycle">
+          <div class="product-photo"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=700&q=85" alt="Commuter bicycle" loading="lazy"><span>OUTDOORS</span></div>
+          <div class="product-info"><h3>Everyday bicycle</h3><p>Leisure and commuting</p><div class="product-buy"><strong>₦185,000</strong><button type="button" class="add-to-bag" data-product="bicycle">Add to bag +</button></div></div>
+        </article>
+        <article class="product-card" data-product-category="home" data-product-name="Christmas gift decoration set">
+          <div class="product-photo"><img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=700&q=85" alt="Christmas decorations and gifts" loading="lazy"><span>SEASONAL</span></div>
+          <div class="product-info"><h3>Christmas decorations</h3><p>Make the season special</p><div class="product-buy"><strong>₦8,500</strong><button type="button" class="add-to-bag" data-product="christmas">Add to bag +</button></div></div>
+        </article>
+        <article class="product-card" data-product-category="home" data-product-name="Home kitchen storage essentials">
+          <div class="product-photo"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=85" alt="Kitchen and home essentials" loading="lazy"><span>HOME</span></div>
+          <div class="product-info"><h3>Kitchen essentials</h3><p>Useful things for home</p><div class="product-buy"><strong>₦6,000</strong><button type="button" class="add-to-bag" data-product="kitchen">Add to bag +</button></div></div>
+        </article>
+        <article class="product-card" data-product-category="home" data-product-name="Gift hamper assorted treats">
+          <div class="product-photo"><img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=85" alt="Wrapped gift box" loading="lazy"><span>GIFTS</span></div>
+          <div class="product-info"><h3>Gift hamper</h3><p>A thoughtful ready-to-give gift</p><div class="product-buy"><strong>₦15,000</strong><button type="button" class="add-to-bag" data-product="hamper">Add to bag +</button></div></div>
+        </article>
+      </div>
+      <p class="empty-state" id="productEmpty" hidden>No products match that search.</p>
+      <aside class="bag-drawer" id="bagDrawer" aria-hidden="true" aria-label="Shopping bag">
+        <div class="bag-head"><div><span class="eyebrow">YOUR SELECTION</span><h3>Shopping bag</h3></div><button id="closeBag" type="button" aria-label="Close shopping bag">×</button></div>
+        <div class="bag-items" id="bagItems"><p>Your bag is empty. Add something from the catalogue.</p></div>
+        <div class="bag-total"><span>Sample subtotal</span><strong id="bagTotal">₦0</strong></div>
+        <p class="bag-disclaimer">This is a browsing demo only. No order or payment is submitted. Confirm products and prices with AKT MART.</p>
+      </aside>
+      <div class="bag-scrim" id="bagScrim"></div>
     </section>
 
     <section class="experience-section" id="experiences">
