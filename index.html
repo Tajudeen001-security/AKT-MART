@@ -27,13 +27,13 @@
         <a class="nav-link" href="#discover">Discover</a>
         <a class="nav-link" href="#experiences">Experiences</a>
         <a class="nav-link" href="#about">Our story</a>
-        <a class="nav-link" href="#visit">Visit us</a>
+        <a class="nav-link" href="#visit">Visit us</a><a class="nav-link" href="#rewards">AKT Rewards</a>
       </nav>
       <a class="nav-action" href="#discover">Explore the mall <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-      <a href="#home">Home</a><a href="#discover">Discover</a><a href="#experiences">Experiences</a><a href="#about">Our story</a><a href="#visit">Visit us</a>
+      <a href="#home">Home</a><a href="#discover">Discover</a><a href="#experiences">Experiences</a><a href="#about">Our story</a><a href="#visit">Visit us</a><a href="#rewards">AKT Rewards</a>
       <a class="mobile-nav-cta" href="#discover">Explore the mall ↗</a>
     </nav>
   </header>
@@ -152,6 +152,87 @@
       </div>
     </section>
   </main>
+
+
+    <section class="rewards-section" id="rewards">
+      <div class="rewards-inner">
+        <div class="rewards-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A THANK-YOU FOR COMING IN</p>
+          <h2>Good shopping<br>comes with <em>good perks.</em></h2>
+          <p>Scan the AKT MART code when you visit. Tell us a little about your shopping experience, join AKT Rewards and receive a welcome benefit.</p>
+          <div class="reward-perks">
+            <div><span class="perk-value">₦5</span><span class="perk-label">WELCOME THANK-YOU</span></div>
+            <div><span class="perk-value">₦10</span><span class="perk-label">NEXT PURCHASE REWARD*</span></div>
+          </div>
+          <p class="reward-terms">*The next-purchase reward is issued after purchase details are checked by AKT MART. Rewards are subject to mall terms and availability.</p>
+          <button class="button button-dark" type="button" data-open-rewards>Join AKT Rewards <span>↗</span></button>
+        </div>
+        <aside class="qr-panel">
+          <div class="qr-panel-head"><span>THE AKT MART PASS</span><span class="qr-live-dot">● SCAN TO JOIN</span></div>
+          <div class="qr-image-wrap">
+            <img id="aktRewardsQr" src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&amp;margin=12&amp;color=211e1a&amp;bgcolor=fffdf9&amp;data=https%3A%2F%2Fakt-mart.vercel.app%2F%3Fsource%3Dakt-qr%26campaign%3Dwelcome" alt="QR code to open the AKT MART rewards registration page" loading="lazy">
+          </div>
+          <p class="qr-instruction">Open your camera. Scan. Join in a minute.</p>
+          <a class="qr-download" href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&amp;margin=18&amp;color=211e1a&amp;bgcolor=fffdf9&amp;data=https%3A%2F%2Fakt-mart.vercel.app%2F%3Fsource%3Dakt-qr%26campaign%3Dwelcome" target="_blank" rel="noopener noreferrer">OPEN PRINT-QUALITY QR ↗</a>
+          <div class="qr-panel-foot"><span>AKT MART</span><span>SCAN • SHOP • ENJOY</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="rewards-modal" id="rewardsModal" aria-hidden="true">
+      <div class="rewards-modal-backdrop" data-close-rewards></div>
+      <section class="rewards-dialog" role="dialog" aria-modal="true" aria-labelledby="rewardsDialogTitle">
+        <button class="rewards-close" type="button" aria-label="Close rewards form" data-close-rewards>×</button>
+        <div class="rewards-dialog-brand"><img src="./IMG-20261211-WA0033.jpg" alt=""><span>AKT <b>REWARDS</b></span></div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR VISIT, YOUR REWARD</p>
+        <h2 id="rewardsDialogTitle">Let’s make it<br><em>official.</em></h2>
+        <p class="rewards-dialog-intro">Tell us about your visit so we can welcome you properly and improve the AKT MART experience.</p>
+        <div class="qr-source-note" id="qrSourceNote" hidden><span>✳</span> QR scan detected — your visit is tagged for this welcome campaign.</div>
+        <form id="rewardsForm">
+          <div class="form-section-title"><span>01</span> YOUR DETAILS</div>
+          <div class="rewards-form-grid">
+            <label class="field-full">Full name<input name="fullName" autocomplete="name" placeholder="Your name" required maxlength="100"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="160"></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+234 ..." required maxlength="24"></label>
+          </div>
+          <div class="form-section-title"><span>02</span> YOUR SHOPPING VISIT</div>
+          <div class="rewards-form-grid">
+            <label>Amount spent (₦)<input name="purchaseTotal" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 12500" required></label>
+            <label>Number of items bought<input name="itemCount" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="e.g. 4" required></label>
+            <label class="field-full">Receipt / transaction reference <span class="field-optional">Optional — helps us verify your purchase</span><input name="receiptRef" maxlength="80" placeholder="Receipt number (if available)"></label>
+          </div>
+          <div class="form-section-title"><span>03</span> TELL US HOW WE DID</div>
+          <fieldset class="rating-field"><legend>How would you rate the staff who assisted you?</legend><div class="star-rating" role="radiogroup" aria-label="Staff service rating">
+            <label><input type="radio" name="staffRating" value="1" required><span>★</span><small>1</small></label>
+            <label><input type="radio" name="staffRating" value="2"><span>★</span><small>2</small></label>
+            <label><input type="radio" name="staffRating" value="3"><span>★</span><small>3</small></label>
+            <label><input type="radio" name="staffRating" value="4"><span>★</span><small>4</small></label>
+            <label><input type="radio" name="staffRating" value="5"><span>★</span><small>5</small></label>
+          </div></fieldset>
+          <label class="satisfaction-field">Overall, how satisfied were you?
+            <select name="satisfaction" required><option value="">Choose one</option><option>Very satisfied</option><option>Satisfied</option><option>Neither satisfied nor dissatisfied</option><option>Dissatisfied</option><option>Very dissatisfied</option></select>
+          </label>
+          <label class="comment-field">Anything we should improve? <span class="field-optional">Optional</span><textarea name="feedback" rows="3" maxlength="800" placeholder="Share a suggestion or tell us what went well..."></textarea></label>
+          <label class="consent-field"><input type="checkbox" name="consent" required><span>I agree that AKT MART may use these details to manage my rewards membership and respond to my feedback. I have read the privacy notice.</span></label>
+          <p class="rewards-privacy">Your contact details should only be used for membership, reward updates and customer support. Do not enter payment card details or passwords.</p>
+          <button class="button button-dark rewards-submit" type="submit">Create my rewards profile <span>↗</span></button>
+          <p class="rewards-form-status" id="rewardsFormStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+    <div class="member-success-modal" id="memberSuccessModal" aria-hidden="true">
+      <div class="rewards-modal-backdrop" data-close-success></div>
+      <section class="member-success-card" role="dialog" aria-modal="true" aria-labelledby="memberSuccessTitle">
+        <button class="rewards-close" type="button" aria-label="Close" data-close-success>×</button>
+        <div class="success-mark">✓</div>
+        <p class="eyebrow">WELCOME TO THE CLUB</p>
+        <h2 id="memberSuccessTitle">Thanks for<br><em>choosing AKT.</em></h2>
+        <p id="memberSuccessMessage">Your rewards registration has been saved on this device.</p>
+        <div class="member-number"><span>YOUR MEMBER REFERENCE</span><strong id="memberReference">AKT-000000</strong></div>
+        <div class="member-reward"><span>WELCOME REWARD</span><strong>₦5</strong><small>Pending mall verification before redemption.</small></div>
+        <button class="button button-dark" type="button" data-close-success>Back to AKT MART <span>↗</span></button>
+      </section>
+    </div>
 
   <footer class="site-footer">
     <div class="footer-main">
