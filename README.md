@@ -1,42 +1,42 @@
-# AKT MART — Luxury Mall Website
+# AKT MART
 
-A premium, fully animated $500 million luxury mall website for **AKT MART**.
+A responsive mall discovery website and AKT Rewards front-end prototype.
 
-## Features
+## Current experience
 
-- **Light Peach & Warm Brown** color palette
-- Advanced CSS animations & micro-interactions
-- Animated preloader with brand logo
-- Smooth scroll navigation
-- Animated number counters
-- Category filter for stores
-- Responsive design (mobile-first)
-- Intersection Observer reveal animations
-- Floating shapes with mouse parallax
-- Contact form with feedback
-- Clean, modern luxury aesthetic
+- AKT MART brand homepage using the supplied mall logo
+- Mall discovery categories and responsive navigation
+- QR campaign entry point at `https://akt-mart.vercel.app/?source=akt-qr&campaign=welcome`
+- AKT Rewards registration and customer-feedback interface
+- Purchase information fields, staff-service rating and satisfaction survey
+- Reward preview showing a ₦5 welcome benefit and a ₦10 next-purchase benefit
+- Mobile and desktop layouts, keyboard-accessible dialogs and form validation
 
-## Tech Stack
+## Technology
 
-- HTML5
-- CSS3 (Custom Properties, Grid, Flexbox, Animations)
-- Vanilla JavaScript (no frameworks)
+- HTML
+- CSS
+- Vanilla JavaScript
+- No framework or build step required
 
-## Getting Started
+## Run locally
 
-1. Clone the repository
-2. Open `index.html` in a browser
-3. Or serve with any static server:
+Open `index.html` in a browser, or run:
 
 ```bash
 npx serve .
 ```
 
-## Brand
+## Important: rewards prototype status
 
-Logo and identity provided by AKT MART.
-Color direction: Light Peach + Brown.
+The QR code opens the public website with a campaign query parameter. The browser detects that parameter and opens the rewards form.
 
----
+**The current form is a front-end preview only.** It does not send or persist customer details. A secure backend and database are required before collecting real names, phone numbers, email addresses, purchase details, staff ratings, issuing redeemable rewards, or managing customer accounts. A static QR URL alone also cannot prove that a visitor physically scanned a printed code; production reward eligibility needs server-side campaign validation, purchase verification and one-time redemption controls.
+
+The sample ₦5 and ₦10 values are illustrative and must be approved in AKT MART's reward rules before launch.
+
+## Brand assets
+
+The supplied `IMG-20261211-WA0033.jpg` logo remains the official brand image.
 
 © 2026 AKT MART
