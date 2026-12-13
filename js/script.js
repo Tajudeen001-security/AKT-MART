@@ -107,4 +107,88 @@
   }
 
   $("#year").textContent = new Date().getFullYear();
+
+  // AKT Rewards QR campaign and customer feedback registration.
+  const rewardsModal = $("#rewardsModal");
+  const successModal = $("#memberSuccessModal");
+  const rewardsForm = $("#rewardsForm");
+  const rewardsStatus = $("#rewardsFormStatus");
+  const qrSourceNote = $("#qrSourceNote");
+  const qrParams = new URLSearchParams(window.location.search);
+  const arrivedByQr = qrParams.get("source") === "akt-qr";
+  let lastFocusedElement = null;
+
+  const openDialog = (dialog) => {
+    if (!dialog) return;
+    lastFocusedElement = document.activeElement;
+    dialog.classList.add("is-open");
+    dialog.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    window.setTimeout(() => dialog.querySelector("input,button,select")?.focus(), 80);
+  };
+  const closeDialog = (dialog) => {
+    if (!dialog) return;
+    dialog.classList.remove("is-open");
+    dialog.setAttribute("aria-hidden", "true");
+    if (!rewardsModal?.classList.contains("is-open") && !successModal?.classList.contains("is-open")) {
+      document.body.style.overflow = "";
+      lastFocusedElement?.focus?.();
+    }
+  };
+  $("[data-open-rewards]").forEach(button => button.addEventListener("click", () => openDialog(rewardsModal)));
+  $("[data-close-rewards]").forEach(button => button.addEventListener("click", () => closeDialog(rewardsModal)));
+  $("[data-close-success]").forEach(button => button.addEventListener("click", () => closeDialog(successModal)));
+  if (arrivedByQr) {
+    qrSourceNote.hidden = false;
+    window.setTimeout(() => openDialog(rewardsModal), 500);
+  }
+
+  rewardsForm?.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!rewardsForm.reportValidity()) return;
+    const data = new FormData(rewardsForm);
+    const member = {
+      reference: "AKT-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+      fullName: String(data.get("fullName") || "").trim(),
+      email: String(data.get("email") || "").trim().toLowerCase(),
+      phone: String(data.get("phone") || "").trim(),
+      purchaseTotal: Number(data.get("purchaseTotal")),
+      itemCount: Number(data.get("itemCount")),
+      receiptRef: String(data.get("receiptRef") || "").trim(),
+      staffRating: Number(data.get("staffRating")),
+      satisfaction: String(data.get("satisfaction") || ""),
+      feedback: String(data.get("feedback") || "").trim(),
+      campaign: arrivedByQr ? (qrParams.get("campaign") || "welcome") : "website",
+      source: arrivedByQr ? "qr" : "website",
+      consent: data.get("consent") === "on",
+      createdAt: new Date().toISOString(),
+      welcomeReward: { amountNaira: 5, status: "pending_verification" },
+      nextPurchaseReward: { amountNaira: 10, status: "pending_purchase_verification" }
+    };
+    try {
+      const key = "aktMartRewardsMembers";
+      const members = JSON.parse(localStorage.getItem(key) || "[]");
+      if (members.some(existing => existing.email === member.email)) {
+        rewardsStatus.textContent = "This email already has a rewards profile on this browser. Please contact AKT MART staff if you need help.";
+        return;
+      }
+      members.push(member);
+      localStorage.setItem(key, JSON.stringify(members));
+      $("#memberReference").textContent = member.reference;
+      $("#memberSuccessMessage").textContent = "Thanks, " + member.fullName.split(" ")[0] + ". Your details have been saved on this device. AKT MART must verify your purchase before rewards can be redeemed.";
+      rewardsForm.reset();
+      closeDialog(rewardsModal);
+      openDialog(successModal);
+      // Keep QR attribution in the URL for the active session; do not silently mark rewards as approved.
+    } catch (error) {
+      rewardsStatus.textContent = "We couldn't save this registration on this device. Please try again or speak to AKT MART staff.";
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeDialog(rewardsModal);
+      closeDialog(successModal);
+    }
+  });
+
 })();
