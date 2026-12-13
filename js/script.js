@@ -20,7 +20,7 @@
   });
   $$("#mobileNav a").forEach(link => link.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") setMenu(false);
+    if (event.key === "Escape") { setMenu(false); setBagOpen(false); }
     if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
       event.preventDefault();
       $("#destinationSearch")?.focus();
@@ -107,6 +107,104 @@
   }
 
   $("#year").textContent = new Date().getFullYear();
+
+
+  // Product catalogue and local-only shopping bag demo.
+  const productData = {
+    biscuits: { name: "Assorted biscuits", price: 2500 },
+    chocolate: { name: "Chocolate treats", price: 1200 },
+    juice: { name: "Fruit juice", price: 1800 },
+    wine: { name: "Wine selection (18+)", price: 12000 },
+    bicycle: { name: "Everyday bicycle", price: 185000 },
+    christmas: { name: "Christmas decorations", price: 8500 },
+    kitchen: { name: "Kitchen essentials", price: 6000 },
+    hamper: { name: "Gift hamper", price: 15000 }
+  };
+  const bag = new Map();
+  const productCards = $(".product-card");
+  const productSearch = $("#productSearch");
+  const productEmpty = $("#productEmpty");
+  const catalogFilters = $(".catalog-filter");
+  let catalogFilter = "all";
+  const formatNaira = amount => "₦" + amount.toLocaleString("en-NG");
+  const bagDrawer = $("#bagDrawer");
+  const bagScrim = $("#bagScrim");
+  const renderBag = () => {
+    const count = [...bag.values()].reduce((sum, item) => sum + item.quantity, 0);
+    $("#bagCount").textContent = String(count);
+    const items = $("#bagItems");
+    items.replaceChildren();
+    let total = 0;
+    if (!count) {
+      const empty = document.createElement("p");
+      empty.textContent = "Your bag is empty. Add something from the catalogue.";
+      items.append(empty);
+    }
+    bag.forEach((item, key) => {
+      total += item.price * item.quantity;
+      const row = document.createElement("div");
+      row.className = "bag-item";
+      const name = document.createElement("strong");
+      name.textContent = item.name;
+      const price = document.createElement("span");
+      price.textContent = formatNaira(item.price * item.quantity);
+      const controls = document.createElement("div");
+      controls.className = "bag-quantity";
+      const minus = document.createElement("button");
+      minus.type = "button"; minus.textContent = "−"; minus.setAttribute("aria-label", "Remove one " + item.name);
+      minus.addEventListener("click", () => { item.quantity -= 1; if (item.quantity <= 0) bag.delete(key); renderBag(); });
+      const qty = document.createElement("span"); qty.textContent = String(item.quantity);
+      const plus = document.createElement("button");
+      plus.type = "button"; plus.textContent = "+"; plus.setAttribute("aria-label", "Add one " + item.name);
+      plus.addEventListener("click", () => { item.quantity += 1; renderBag(); });
+      controls.append(minus, qty, plus);
+      row.append(name, price, controls);
+      items.append(row);
+    });
+    $("#bagTotal").textContent = formatNaira(total);
+  };
+  const setBagOpen = open => {
+    bagDrawer?.classList.toggle("is-open", open);
+    bagDrawer?.setAttribute("aria-hidden", String(!open));
+    bagScrim?.classList.toggle("is-visible", open);
+    document.body.classList.toggle("bag-open", open);
+  };
+  $("#openBag")?.addEventListener("click", () => setBagOpen(true));
+  $("#closeBag")?.addEventListener("click", () => setBagOpen(false));
+  bagScrim?.addEventListener("click", () => setBagOpen(false));
+  $(".add-to-bag").forEach(button => button.addEventListener("click", () => {
+    const key = button.dataset.product;
+    const product = productData[key];
+    if (!product) return;
+    const current = bag.get(key) || { ...product, quantity: 0 };
+    current.quantity += 1;
+    bag.set(key, current);
+    renderBag();
+    button.textContent = "Added ✓";
+    window.setTimeout(() => { button.textContent = "Add to bag +"; }, 1100);
+  }));
+  const filterProducts = () => {
+    const term = (productSearch?.value || "").trim().toLowerCase();
+    let visible = 0;
+    productCards.forEach(card => {
+      const categoryMatch = catalogFilter === "all" || card.dataset.productCategory === catalogFilter;
+      const searchMatch = !term || card.dataset.productName.toLowerCase().includes(term) || card.textContent.toLowerCase().includes(term);
+      const show = categoryMatch && searchMatch;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (productEmpty) productEmpty.hidden = visible !== 0;
+  };
+  catalogFilters.forEach(button => button.addEventListener("click", () => {
+    catalogFilter = button.dataset.catalogFilter || "all";
+    catalogFilters.forEach(item => {
+      const active = item === button;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    filterProducts();
+  }));
+  productSearch?.addEventListener("input", filterProducts);
 
   // AKT Rewards QR campaign and customer feedback registration.
   const rewardsModal = $("#rewardsModal");
